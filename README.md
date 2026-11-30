@@ -66,4 +66,6 @@ mvn -q compile exec:java -Dexec.mainClass=com.ratelimiter.demo.RateLimiterDemo
 
 This is an in-memory library. It does not coordinate limits across multiple application instances, and it does not provide a Spring Boot integration or per-user registry.
 
+The token- and leaky-bucket constructors currently reject non-positive capacities and negative rates, but their `double` parameters do not yet reject `NaN` or positive infinity. Pass finite values only. Explicit finite-value validation and regression tests remain a hardening task.
+
 Some useful next steps would be a Redis-backed implementation, a Spring Boot starter, weighted permits, and benchmarks under contention. Those are ideas for future work, not features in the current version.
